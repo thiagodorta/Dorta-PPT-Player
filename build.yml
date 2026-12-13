@@ -1,0 +1,25 @@
+name: Dorta PPT Player - Windows x64
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Configurar compilacao
+        run: cmake -S . -B build -A x64
+
+      - name: Compilar plugin
+        run: cmake --build build --config Release
+
+      - name: Disponibilizar DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: DortaPPTPlayer
+          path: build/**/DortaPPTPlayer.dll
+          if-no-files-found: error
